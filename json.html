@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fetch RapidAPI JSON</title>
+</head>
+<body>
+  <h1>Open console to see the JSON</h1>
+
+  <script>
+async function fetchData() {
+  const url = 'https://mca-corporate-verifications.p.rapidapi.com/v3/tasks/async/verify_with_source/ind_mca';
+  const options = {
+    method: 'POST',
+    headers: {
+      'x-rapidapi-key': '29b928d140msh967e2a41db7a508p12cd89jsne97277d8c4e2',
+      'x-rapidapi-host': 'mca-corporate-verifications.p.rapidapi.com',
+      'Content-Type': 'text/plain'
+    },
+    body: 'Please provide the request id received in response, in the get call endpoint on the left to fetch the results.'
+  };
+
+  try {
+    const response = await fetch(url, options);
+    const result = await response.text();
+    console.log(result);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+fetchData();
+  </script>
+</body>
+</html>
